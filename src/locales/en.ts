@@ -1,6 +1,7 @@
 import zh from "./zh";
 const messages = {
-confirmVisit: "Confirm to open this platform, or copy the account below.",
+  confirmVisit: "Confirm to open this platform, or copy the account below.",
+  confirmVisitOnly: "Confirm to open this platform.",
   flipHints: {
     top: "Flip from the top",
     bottom: "Flip from the bottom",
