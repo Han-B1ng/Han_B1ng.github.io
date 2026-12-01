@@ -44,3 +44,13 @@ Messages live in src/locales/zh.ts and en.ts; src/i18n.ts exports the typed dict
 - Poster drawing code is dynamically imported only on export. Telegram's original QR was already requested only inside its dialog; it remains untouched to preserve scan quality.
 - Production regression uses `E2E_PREVIEW=1 npm run test:e2e` after a build; it starts Vite preview rather than the development server. The one test that rewrites source configuration runs only in the development suite.
 - This pass targets idle animation work, not a claimed network speedup. Production main JS is approximately 146KB / 56KB gzip, with the poster module about 2.3KB / 1.4KB gzip loaded on demand. Actual public-domain latency and cache behavior still need deployment verification.
+
+## Final V1 polish pass
+
+- SharePanel now checks `selected?.account && selected?.copy` in non-share dialogs so status-only labels (such as Feishu) are not exposed as copyable accounts, and uses dedicated `confirmVisitOnly` copy when a destination has no copyable account.
+- Social confirmation dialogs now differentiate primary/secondary action hierarchy: when a platform URL is present, `.contact-confirm` remains `.primary-button` and `.modal-copy` uses `.secondary-button` at full width; copy-only and share dialogs keep `.primary-button`.
+- AvatarImage checks `img.complete && img.naturalWidth > 0` on mount and after `src` changes via `nextTick` so hard-cached images settle immediately without breaking error fallback.
+- Added `.is-motion-idle .status-dot` to `src/styles/performance.css` so the hero status pulse pauses offscreen and in background tabs.
+- Moved `qrcode` imports inside `prepareStackQr()` and `showShare()` to dynamic `import("qrcode")`, splitting `qrcode` (~25.8KB / 10.1KB gzip) out of the main entry bundle (~121.9KB / 46.7KB gzip).
+- Normalized `public/telegram-qr.png` file permissions to `0644`.
+- Extended `tests/e2e.spec.js` with Feishu non-copyable dialog, GitHub primary/secondary button hierarchy, and `.status-dot` idle pause assertions. Verified with `npm test` (4/4), `npm run build`, `npm run test:e2e` (18/18), and `E2E_PREVIEW=1 npm run test:e2e` (17/17, 1 dev-only skipped).

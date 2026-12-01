@@ -2042,4 +2042,12 @@ footer {
   }
 }
 
-.contact-confirm{width:100%;margin-top:20px}
+.contact-confirm {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.secondary-button.modal-copy {
+  width: 100%;
+  margin: 14px 0 0;
+}

@@ -3,7 +3,8 @@
 .is-motion-idle .ground-shadow,
 .is-motion-idle .atmosphere,
 .is-motion-idle .atmosphere::after,
-.is-motion-idle .sculpture-letter { animation-play-state:paused!important; }
+.is-motion-idle .sculpture-letter,
+.is-motion-idle .status-dot { animation-play-state:paused!important; }
 .is-motion-idle .orbital-one,
 .is-motion-idle .orbital-two,
 .is-motion-idle .orbit-front,

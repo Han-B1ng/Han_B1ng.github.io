@@ -1,5 +1,4 @@
 import { computed, ref, watch, onBeforeUnmount, type Ref } from "vue";
-import QRCode from "qrcode";
 import {
   config,
   type SocialCard,
@@ -78,6 +77,7 @@ export function useShare(context: {
     qrData.value = "";
     qrFailed.value = false;
     try {
+      const { default: QRCode } = await import("qrcode");
       const result = await QRCode.toDataURL(shareUrl, {
         margin: 2,
         width: 320,

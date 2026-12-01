@@ -296,6 +296,7 @@ test('decorative loops pause offscreen and in background; entrance stays indepen
   await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
   await expect(page.locator('.page-shell')).toHaveClass(/is-motion-idle/);
   await expect(page.locator('.float-rig')).toHaveCSS('animation-play-state','paused');
+  await expect(page.locator('.status-dot')).toHaveCSS('animation-play-state','paused');
   const ring=await page.locator('.orbital-one').evaluate(e=>getComputedStyle(e).animationPlayState);
   expect(ring).toBe('running, paused');
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
@@ -320,8 +321,18 @@ test('poster code and Telegram original load only when requested', async ({ page
 test('social destination requires confirmation and outside click dismisses it', async ({ page }) => {
  await page.goto('/');await settled(page);await page.mouse.wheel(0,120);
  const original=page.url();await page.locator('.social-card').first().locator('.card-link').click();
- await expect(page.getByRole('dialog')).toBeVisible();expect(page.url()).toBe(original);
- await expect(page.locator('.contact-confirm')).toHaveAttribute('href','https://github.com/Han-B1ng');
+ const dialog=page.getByRole('dialog');
+ await expect(dialog).toBeVisible();expect(page.url()).toBe(original);
+ await expect(dialog.locator('.contact-confirm')).toHaveAttribute('href','https://github.com/Han-B1ng');
+ await expect(dialog.locator('.contact-confirm')).toHaveClass(/primary-button/);
+ await expect(dialog.locator('.modal-copy')).toHaveClass(/secondary-button/);
  await page.locator('.modal-backdrop').click({position:{x:5,y:5}});
- await expect(page.getByRole('dialog')).not.toBeVisible();
+ await expect(dialog).not.toBeVisible();
+ await page.locator('.social-card', { hasText: '飞书' }).locator('.card-link').click();
+ await expect(dialog).toBeVisible();
+ await expect(dialog.locator('.contact-confirm')).toHaveClass(/primary-button/);
+ await expect(dialog.locator('.modal-copy')).toHaveCount(0);
+ await expect(dialog.locator('.account-line')).toHaveCount(0);
+ await page.keyboard.press('Escape');
+ await expect(dialog).not.toBeVisible();
 });

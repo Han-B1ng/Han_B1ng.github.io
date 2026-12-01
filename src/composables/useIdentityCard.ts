@@ -1,5 +1,4 @@
 import { computed, ref, onBeforeUnmount, type Ref } from "vue";
-import QRCode from "qrcode";
 import { words } from "../i18n";
 import { getCardZone, surfacePoint, type CardZone } from "../cardGeometry";
 import type { Language } from "../config";
@@ -144,6 +143,7 @@ export function useIdentityCard(context: {
   }
   async function prepareStackQr() {
     try {
+      const { default: QRCode } = await import("qrcode");
       stackQr.value = await QRCode.toDataURL(shareUrl, {
         margin: 2,
         width: 360,

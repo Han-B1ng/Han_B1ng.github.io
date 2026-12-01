@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import Icon from "../Icon.vue";
 import type { Localized, SocialCard } from "../config";
 import type { Words } from "../i18n";
-defineProps<{
+const props = defineProps<{
   handle: string;
   name: string;
   t: Words;
@@ -18,6 +19,9 @@ defineProps<{
   posterUrl: string;
 }>();
 defineEmits<{ copy: [value: string]; poster: []; qrError: [] }>();
+const canCopyAccount = computed(() =>
+  Boolean(props.selected?.account && props.selected?.copy),
+);
 </script>
 <template>
   <p class="eyebrow">{{ handle }}</p>
@@ -25,7 +29,17 @@ defineEmits<{ copy: [value: string]; poster: []; qrError: [] }>();
     {{ shareOpen ? t.share : selected ? text(selected.name) : "" }}
   </h2>
   <p class="modal-description">
-    {{ shareOpen ? t.scan : selected?.url ? t.confirmVisit : selected?.account ? t.manual : t.unsetBody }}
+    {{
+      shareOpen
+        ? t.scan
+        : selected?.url
+          ? canCopyAccount
+            ? t.confirmVisit
+            : t.confirmVisitOnly
+          : canCopyAccount
+            ? t.manual
+            : t.unsetBody
+    }}
   </p>
   <div
     v-if="qrData && !qrFailed"
@@ -38,17 +52,32 @@ defineEmits<{ copy: [value: string]; poster: []; qrError: [] }>();
       @error="$emit('qrError')"
     />
   </div>
-  <div v-else-if="!shareOpen && !selected?.account" class="empty-contact">
+  <div
+    v-else-if="
+      !shareOpen && !selected?.account && !selected?.url && !selected?.qrImage
+    "
+    class="empty-contact"
+  >
     <Icon :name="selected?.icon || 'globe'" /><span>{{ t.unset }}</span>
   </div>
-  <a v-if="!shareOpen && selected?.url" class="primary-button contact-confirm" :href="selected.url" :target="selected.url.startsWith('http') ? '_blank' : undefined" rel="noopener noreferrer">{{ t.visit }} {{ text(selected.name) }}<Icon name="arrow" /></a>
+  <a
+    v-if="!shareOpen && selected?.url"
+    class="primary-button contact-confirm"
+    :href="selected.url"
+    :target="selected.url.startsWith('http') ? '_blank' : undefined"
+    rel="noopener noreferrer"
+    >{{ t.visit }} {{ text(selected.name) }}<Icon name="arrow"
+  /></a>
   <p v-if="qrFailed && shareOpen" class="modal-description">{{ t.qrFail }}</p>
-  <p v-if="shareOpen || selected?.account" class="account-line">
+  <p v-if="shareOpen || canCopyAccount" class="account-line">
     {{ shareOpen ? shareUrl : selected?.account }}
   </p>
   <button
-    v-if="shareOpen || selected?.account"
-    class="primary-button modal-copy"
+    v-if="shareOpen || canCopyAccount"
+    :class="[
+      !shareOpen && selected?.url ? 'secondary-button' : 'primary-button',
+      'modal-copy',
+    ]"
     @click="$emit('copy', shareOpen ? shareUrl : selected!.account)"
   >
     <Icon
