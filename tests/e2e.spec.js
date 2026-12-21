@@ -219,15 +219,29 @@ test('sweep shares aura start and has dim ends with a bright center', async ({ p
 test('desktop first downward wheel reveals the entire grid across screen proportions', async ({ page }) => {
   for(const [width,height] of [[1280,600],[1280,800],[1920,1080],[1600,1200]]) {
     await page.setViewportSize({width,height});await page.goto('/');await settled(page);
+    const commerce=page.locator('.commerce-bento');
     const grid=page.locator('.social-grid');
+    await expect(page.locator('#commerce .section-bar')).toBeVisible();
+    await expect(commerce).not.toHaveClass(/is-revealed/);
+    await expect(commerce).toHaveAttribute('inert','');
+    await expect(commerce.locator('.commerce-showcase')).toHaveCSS('opacity','0');
+    await expect(commerce.locator('.commerce-track').first()).toHaveCSS('opacity','0');
     await expect(grid).not.toHaveClass(/is-revealed/);
     await expect(grid.locator('.social-card').first()).toHaveCSS('opacity','0');
     await page.mouse.move(10,150);await page.mouse.wheel(0,-10);
+    await expect(commerce).not.toHaveClass(/is-revealed/);
     await expect(grid).not.toHaveClass(/is-revealed/);
     await page.mouse.wheel(0,24);
+    await expect(commerce).toHaveClass(/is-revealed/);
+    await expect(commerce).not.toHaveAttribute('inert','');
+    await expect(commerce.locator('.commerce-showcase')).toHaveCSS('opacity','1');
+    await expect(commerce.locator('.commerce-track').last()).toHaveCSS('opacity','1');
     await expect(grid).toHaveClass(/is-revealed/);
     await expect(grid.locator('.social-card').last()).toHaveCSS('opacity','1');
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+    await expect(commerce).not.toHaveClass(/is-revealed/);
+    await expect(commerce.locator('.commerce-showcase')).toHaveCSS('opacity','0');
+    await expect(commerce.locator('.commerce-track').first()).toHaveCSS('opacity','0');
     await expect(grid).not.toHaveClass(/is-revealed/);
     await expect(grid.locator('.social-card').first()).toHaveCSS('opacity','0');
     const geometry=await page.evaluate(()=>{
@@ -273,14 +287,22 @@ test('interrupted startup beam hands its current position to scroll light quickl
 });
 test('desktop grid retreats after a top dwell and can rise again without a reload', async ({ page }) => {
   await page.goto('/');await settled(page);
+  const commerce=page.locator('.commerce-bento'), showcase=commerce.locator('.commerce-showcase'), track=commerce.locator('.commerce-track').first();
   const grid=page.locator('.social-grid'), first=grid.locator('.social-card').first();
-  await page.mouse.wheel(0,120);await expect(grid).toHaveClass(/is-revealed/);await expect(first).toHaveCSS('opacity','1');
+  await page.mouse.wheel(0,120);
+  await expect(commerce).toHaveClass(/is-revealed/);await expect(showcase).toHaveCSS('opacity','1');await expect(track).toHaveCSS('opacity','1');
+  await expect(grid).toHaveClass(/is-revealed/);await expect(first).toHaveCSS('opacity','1');
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-  await page.waitForTimeout(90);await expect(grid).toHaveClass(/is-revealed/);
+  await page.waitForTimeout(90);await expect(commerce).toHaveClass(/is-revealed/);await expect(grid).toHaveClass(/is-revealed/);
+  await expect(commerce).not.toHaveClass(/is-revealed/);await expect(showcase).toHaveCSS('opacity','0');await expect(track).toHaveCSS('opacity','0');
+  await expect(commerce).toHaveAttribute('inert','');
   await expect(grid).not.toHaveClass(/is-revealed/);
   await expect(first).toHaveCSS('opacity','0');
   await expect(grid).toHaveAttribute('inert','');
-  await page.mouse.wheel(0,24);await expect(grid).toHaveClass(/is-revealed/);await expect(first).toHaveCSS('opacity','1');
+  await page.mouse.wheel(0,24);
+  await expect(commerce).toHaveClass(/is-revealed/);await expect(showcase).toHaveCSS('opacity','1');await expect(track).toHaveCSS('opacity','1');
+  await expect(commerce).not.toHaveAttribute('inert','');
+  await expect(grid).toHaveClass(/is-revealed/);await expect(first).toHaveCSS('opacity','1');
   await expect(grid).not.toHaveAttribute('inert','');
 });
 
@@ -355,6 +377,17 @@ test('personal commerce atelier bento links tracks to emblem and shifts connecti
   await expect(page.locator('#connections .section-index')).toHaveText('02 /');
   await expect(page.locator('#connections-title')).toHaveText('其他联系方式');
   await expect(page.locator('#connections .social-card', { hasText: 'shop.hanb1ng.com' })).toHaveCount(0);
+
+  await expect(page.locator('#commerce .section-bar')).toBeVisible();
+  const commerce = page.locator('.commerce-bento');
+  await expect(commerce).not.toHaveClass(/is-revealed/);
+  await expect(commerce.locator('.commerce-showcase')).toHaveCSS('opacity', '0');
+  await expect(commerce.locator('.commerce-track').first()).toHaveCSS('opacity', '0');
+
+  await page.mouse.wheel(0, 120);
+  await expect(commerce).toHaveClass(/is-revealed/);
+  await expect(commerce.locator('.commerce-showcase')).toHaveCSS('opacity', '1');
+  await expect(commerce.locator('.commerce-track').last()).toHaveCSS('opacity', '1');
 
   await expect(page.locator('.commerce-primary-cta')).toHaveAttribute('href', 'https://shop.hanb1ng.com/');
   await expect(page.locator('.commerce-secondary-cta')).toHaveAttribute('href', 'https://shop.hanb1ng.com/services');

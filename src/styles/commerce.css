@@ -537,6 +537,16 @@
   .commerce-track:active {
     transform: scale(0.98);
   }
+  .commerce-showcase.scroll-enter,
+  .commerce-track.scroll-enter {
+    transition:
+      opacity 0.52s ease,
+      transform 0.56s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.3s,
+      box-shadow 0.35s,
+      background 0.3s;
+    transition-delay: var(--stagger, 0ms);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
