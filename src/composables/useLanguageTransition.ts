@@ -16,7 +16,7 @@ export function useLanguageTransition(
     languageBusy = true;
     const nodes = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".hero-copy > *, .social-body, .social-status, .share-copy, .nav-share > span, .section-header > div, .section-hint, .stack-share-caption > span, .identity-top .micro-label, .identity-owner div > span, footer > span",
+        ".hero-copy > *, .commerce-copy, .commerce-actions, .commerce-track-body, .section-bar-title, .social-body, .social-status, .share-copy, .nav-share > span, .section-header > div, .section-hint, .stack-share-caption > span, .identity-top .micro-label, .identity-owner div > span, footer > span",
       ),
     );
     try {

@@ -20,18 +20,19 @@ function createPageModel() {
   const { language, theme } = usePreferences();
   const {
     scrolled,
-    inConnections,
+    activeSection,
     progress: scrollProgress,
   } = useScrollHeader();
   const sectionHeader = ref<HTMLElement>();
   const sectionBar = ref<HTMLElement>();
-  const headerIdentity = computed(() =>
-    !scrolled.value
-      ? "PERSONAL SPACE"
-      : inConnections.value
-        ? words[language.value].headerConnections
-        : words[language.value].headerHome,
-  );
+  const headerIdentity = computed(() => {
+    if (!scrolled.value) return "PERSONAL SPACE";
+    if (activeSection.value === "connections")
+      return words[language.value].headerConnections;
+    if (activeSection.value === "commerce")
+      return words[language.value].headerCommerce;
+    return words[language.value].headerHome;
+  });
   const {
     startupSweep,
     hasScrolled,

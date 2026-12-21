@@ -23,7 +23,7 @@ const messages = {
   dark: "dark mode",
   share: "Share card",
   hello: "Hello, I’m",
-  connect: "Good things start with a hello.",
+  connect: "Other Connections",
   contact: "Let’s connect",
   explore: "Meet me",
   section: "Find me around the internet",
@@ -51,9 +51,19 @@ const messages = {
   card: "Digital identity",
   available: "Open to connect",
   back: "Back to top",
-  headerHome: "00 / Home",
-  headerConnections: "01 / My digital coordinates",
-  sectionTitle: "My digital coordinates",
+  headerHome: "00 / HOME",
+  headerCommerce: "01 / SHOP",
+  headerConnections: "02 / CONNECTIONS",
+  commerceBarTitle: "PERSONAL COMMERCE",
+  commerceTitle: "Han_B1ng Shop",
+  commerceHint: "Digital goods, AI subscriptions & custom engineering",
+  commerceHeadline:
+    "Turning engineering into products, and ideas into tailored services.",
+  commerceBody:
+    "Bespoke web & automation engineering, 30+ curated AI subscriptions & digital tools, backed by a 24/7 AI concierge.",
+  commercePrimaryCta: "Visit Shop",
+  commerceSecondaryCta: "Custom Inquiry",
+  sectionTitle: "Other Connections",
   scrollExplore: "Scroll to explore",
 } satisfies {
   [K in keyof typeof zh]: (typeof zh)[K] extends string
