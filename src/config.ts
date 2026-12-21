@@ -28,21 +28,21 @@ export const config = {
   language: "zh" as Language,
   cards: [
     {
-      id: "shop",
-      name: { zh: "个人商城", en: "Han_B1ng Shop" },
-      subtitle: { zh: "定制开发与 AI 工具", en: "Custom dev & AI tools" },
-      account: "shop.hanb1ng.com",
-      icon: "shop",
-      url: "https://shop.hanb1ng.com/",
-      copy: true,
-    },
-    {
       id: "github",
       name: "GitHub",
       subtitle: { zh: "代码与项目", en: "Code and projects" },
       account: "Han-B1ng",
       icon: "github",
       url: "https://github.com/Han-B1ng",
+      copy: true,
+    },
+    {
+      id: "shop",
+      name: { zh: "个人商城", en: "Han_B1ng Shop" },
+      subtitle: { zh: "定制开发与 AI 工具", en: "Custom dev & AI tools" },
+      account: "shop.hanb1ng.com",
+      icon: "shop",
+      url: "https://shop.hanb1ng.com/",
       copy: true,
     },
     {
