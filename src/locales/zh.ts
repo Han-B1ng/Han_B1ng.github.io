@@ -22,7 +22,7 @@ const messages = {
   dark: "深色模式",
   share: "分享名片",
   hello: "你好，我是",
-  connect: "从这里，开始连接。",
+  connect: "其他联系方式",
   contact: "联系我",
   explore: "认识我",
   section: "我的数字坐标",
@@ -51,8 +51,17 @@ const messages = {
   available: "开放连接",
   back: "返回顶部",
   headerHome: "00 / 首页",
-  headerConnections: "01 / 我的数字坐标",
-  sectionTitle: "我的数字坐标",
+  headerCommerce: "01 / 个人商城",
+  headerConnections: "02 / 其他联系方式",
+  commerceBarTitle: "个人商城 · PERSONAL COMMERCE",
+  commerceTitle: "个人商城",
+  commerceHint: "数字商品、AI 订阅与定制技术开发",
+  commerceHeadline: "把技术做成产品，把想法落地成服务。",
+  commerceBody:
+    "涵盖一对一网站与自动化定制研发、30+ 款主流 AI 订阅与数字工具，配备 24h DeepSeek 智能顾问与站内工单闭环。",
+  commercePrimaryCta: "进入个人商城",
+  commerceSecondaryCta: "提交定制需求",
+  sectionTitle: "其他联系方式",
   scrollExplore: "向下探索",
 };
 export default messages;

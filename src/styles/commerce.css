@@ -1,0 +1,557 @@
+/* 01 / Personal Commerce — Atelier Bento (Titanium Showcase + Three-Track Chamber) */
+
+.commerce-section {
+  padding: 0 0 64px;
+  scroll-margin-top: 20px;
+}
+
+.commerce-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 15px;
+  align-items: stretch;
+}
+
+.commerce-showcase {
+  --spot-x: 28%;
+  --spot-y: 18%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 30px 32px 28px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      120% 95% at 100% 0%,
+      var(--glass-hover),
+      transparent 58%
+    ),
+    linear-gradient(145deg, var(--glass-hover), var(--glass));
+  box-shadow: inset 0 1px 0 #ffffff12;
+  overflow: hidden;
+  isolation: isolate;
+  min-width: 0;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.35s,
+    background 0.3s;
+}
+
+.commerce-showcase:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    #ffffff12,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.commerce-showcase:after {
+  content: "";
+  position: absolute;
+  right: -56px;
+  bottom: -72px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.commerce-showcase:hover,
+.commerce-showcase.is-track-linked {
+  border-color: var(--faint);
+  box-shadow:
+    0 20px 44px #0003,
+    inset 0 1px 0 #ffffff1d;
+}
+
+.commerce-showcase:hover:before {
+  opacity: 1;
+}
+
+.commerce-showcase-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.commerce-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font: 500 9px/1.2 monospace;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.commerce-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 4px var(--glass-hover);
+  animation: status 4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.commerce-emblem {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, var(--card-top), var(--card-bottom));
+  box-shadow:
+    0 12px 26px var(--shadow),
+    inset 0 1px 0 #ffffff22;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    border-color 0.3s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s;
+}
+
+.commerce-emblem:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.commerce-showcase.is-track-linked .commerce-emblem {
+  border-color: var(--muted);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.commerce-emblem-index {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font: 600 8px/1 monospace;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.commerce-emblem-core {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.commerce-emblem-glyph {
+  display: inline-block;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: var(--metal);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 10px #0005);
+}
+
+.commerce-emblem-glyph.is-brand {
+  font-size: 31px;
+  letter-spacing: -0.09em;
+  padding-right: 2px;
+}
+
+.commerce-emblem-glyph.is-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 21px;
+  letter-spacing: -0.06em;
+}
+
+.emblem-morph-enter-active,
+.emblem-morph-leave-active {
+  transition:
+    opacity 0.16s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease;
+}
+
+.emblem-morph-enter-from {
+  opacity: 0;
+  transform: translateY(6px) scale(0.86);
+  filter: blur(3px);
+}
+
+.emblem-morph-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.86);
+  filter: blur(3px);
+}
+
+.commerce-copy {
+  max-width: 520px;
+}
+
+.commerce-copy h3 {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.3vw, 29px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.commerce-copy p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-weight: 350;
+}
+
+.commerce-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.commerce-primary-cta {
+  gap: 20px;
+}
+
+.commerce-secondary-cta {
+  margin-left: 0;
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 12px;
+  gap: 14px;
+}
+
+.commerce-tracks {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.commerce-track {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 29px;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, var(--glass-hover), var(--glass));
+  overflow: hidden;
+  isolation: isolate;
+  min-width: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s,
+    box-shadow 0.35s,
+    background 0.3s;
+}
+
+.commerce-track:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    #ffffff14,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.commerce-track:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    #ffffff10 49%,
+    transparent 64%
+  );
+  transform: translateX(-140%);
+  opacity: 0.65;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.commerce-track:hover,
+.commerce-track:focus-visible,
+.commerce-track.is-active {
+  transform: translateY(-3px);
+  border-color: var(--faint);
+  box-shadow: 0 16px 32px #0003;
+}
+
+.commerce-track:hover:before,
+.commerce-track:focus-visible:before {
+  opacity: 1;
+}
+
+.commerce-track:hover:after {
+  transform: translateX(140%);
+}
+
+.commerce-track-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, var(--card-top), var(--card-bottom));
+  box-shadow: inset 0 1px 0 #ffffff1c;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s;
+}
+
+.commerce-track-badge > span {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--metal);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.commerce-track-badge.is-code > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: -0.05em;
+}
+
+.commerce-track:hover .commerce-track-badge,
+.commerce-track:focus-visible .commerce-track-badge {
+  transform: translateY(-2px) rotate(-4deg);
+  border-color: var(--muted);
+}
+
+.commerce-track-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.commerce-track-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.commerce-track-index {
+  font: 500 9px/1 monospace;
+  color: var(--faint);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.commerce-track-title {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commerce-track-subtitle {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commerce-track-arrow {
+  position: relative;
+}
+
+.commerce-track-arrow:after {
+  display: none;
+}
+
+.commerce-track:hover .commerce-track-arrow,
+.commerce-track:focus-visible .commerce-track-arrow {
+  background: var(--button);
+  color: var(--button-text);
+  border-color: transparent;
+}
+
+.commerce-track:hover .commerce-track-arrow svg,
+.commerce-track:focus-visible .commerce-track-arrow svg {
+  transform: translate(1px, -1px);
+}
+
+/* Light warm-stone theme refinements */
+:root[data-theme="light"] .commerce-showcase {
+  box-shadow:
+    0 18px 40px #2629350d,
+    inset 0 1px 0 #fff;
+}
+
+:root[data-theme="light"] .commerce-showcase:before,
+:root[data-theme="light"] .commerce-track:before {
+  background: radial-gradient(
+    280px circle at var(--spot-x) var(--spot-y),
+    #ffffffb8,
+    transparent 68%
+  );
+}
+
+:root[data-theme="light"] .commerce-emblem,
+:root[data-theme="light"] .commerce-track-badge {
+  border-color: #fff9;
+  box-shadow:
+    0 10px 22px var(--shadow),
+    inset 0 1px 0 #fff;
+}
+
+:root[data-theme="light"] .commerce-emblem-glyph {
+  filter: drop-shadow(0 4px 8px #42485b26);
+}
+
+:root[data-theme="light"] .commerce-track:hover,
+:root[data-theme="light"] .commerce-track:focus-visible {
+  box-shadow: 0 16px 32px #26293518;
+}
+
+@media (max-width: 1050px) {
+  .commerce-showcase {
+    padding: 24px 24px 22px;
+    gap: 22px;
+  }
+  .commerce-track {
+    padding: 15px 16px;
+    gap: 12px;
+  }
+  .commerce-track-title {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .commerce-section {
+    padding: 0 0 42px;
+  }
+  .commerce-bento {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .commerce-showcase {
+    padding: 22px 20px 20px;
+    gap: 20px;
+  }
+  .commerce-emblem {
+    width: 58px;
+    height: 58px;
+    border-radius: 13px;
+  }
+  .commerce-emblem-glyph {
+    font-size: 22px;
+  }
+  .commerce-emblem-glyph.is-brand {
+    font-size: 25px;
+  }
+  .commerce-emblem-glyph.is-code {
+    font-size: 17px;
+  }
+  .commerce-copy h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .commerce-copy p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .commerce-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .commerce-primary-cta,
+  .commerce-secondary-cta {
+    width: 100%;
+    margin-top: 0;
+  }
+  .commerce-tracks {
+    grid-template-rows: auto;
+    gap: 10px;
+  }
+  .commerce-track {
+    padding: 15px 15px;
+    grid-template-columns: 42px minmax(0, 1fr) 31px;
+  }
+  .commerce-track-badge {
+    width: 42px;
+    height: 42px;
+  }
+  .commerce-track-title,
+  .commerce-track-subtitle {
+    white-space: normal;
+  }
+  .commerce-track:hover {
+    transform: none;
+  }
+  .commerce-track:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commerce-showcase,
+  .commerce-emblem,
+  .commerce-track,
+  .commerce-track:after,
+  .commerce-track-badge,
+  .emblem-morph-enter-active,
+  .emblem-morph-leave-active {
+    transition: none !important;
+    animation: none !important;
+  }
+  .commerce-track:hover,
+  .commerce-showcase.is-track-linked .commerce-emblem {
+    transform: none !important;
+  }
+}
