@@ -37,6 +37,15 @@ export const config = {
       copy: true,
     },
     {
+      id: "shop",
+      name: { zh: "个人商城", en: "Han_B1ng Shop" },
+      subtitle: { zh: "定制开发与 AI 工具", en: "Custom dev & AI tools" },
+      account: "shop.hanb1ng.com",
+      icon: "shop",
+      url: "https://shop.hanb1ng.com/",
+      copy: true,
+    },
+    {
       id: "telegram",
       name: "Telegram",
       subtitle: { zh: "扫码或直接联系", en: "Scan or say hello" },
