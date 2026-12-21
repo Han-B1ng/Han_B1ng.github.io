@@ -1,7 +1,15 @@
 /* Desktop: expose the landmark first; the first downward wheel opens the grid. */
-.social-grid.is-desktop-gated .social-card{transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s;transition-delay:var(--stagger,0ms)}
-.social-grid.is-desktop-gated:not(.is-revealed) .social-card{opacity:0;transform:translateY(clamp(32px,6svh,60px));pointer-events:none;transition-duration:.25s;transition-delay:0s}
-.social-grid.is-desktop-gated.is-revealed .social-card:hover{transition-delay:0s}
+.social-grid.is-desktop-gated .social-card,
+.commerce-bento.is-desktop-gated .commerce-showcase,
+.commerce-bento.is-desktop-gated .commerce-track{transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s,background .3s;transition-delay:var(--stagger,0ms)}
+.social-grid.is-desktop-gated:not(.is-revealed) .social-card,
+.commerce-bento.is-desktop-gated:not(.is-revealed) .commerce-showcase,
+.commerce-bento.is-desktop-gated:not(.is-revealed) .commerce-track{opacity:0;transform:translateY(clamp(32px,6svh,60px));pointer-events:none;transition-duration:.25s;transition-delay:0s}
+.social-grid.is-desktop-gated.is-revealed .social-card:hover,
+.commerce-bento.is-desktop-gated.is-revealed .commerce-showcase:hover,
+.commerce-bento.is-desktop-gated.is-revealed .commerce-track:hover,
+.commerce-bento.is-desktop-gated.is-revealed .commerce-track:focus-visible,
+.commerce-bento.is-desktop-gated.is-revealed .commerce-track.is-active{transition-delay:0s}
 @media(min-width:761px){
   .hero{min-height:clamp(350px,calc(100svh - 240px),760px)}
   .identity-stage{min-height:0;height:clamp(330px,calc(100svh - 300px),640px)}
@@ -23,7 +31,7 @@
   .hero-copy h2{font-size:20px;margin-bottom:14px}
   .hero-meta{margin-top:16px}
 }
-@media(prefers-reduced-motion:reduce){.social-grid.is-desktop-gated .social-card{animation:none;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.social-grid.is-desktop-gated .social-card,.commerce-bento.is-desktop-gated .commerce-showcase,.commerce-bento.is-desktop-gated .commerce-track{animation:none;opacity:1;transform:none}}
 @media(min-width:761px){
   .identity-stage{--orbit-size:clamp(350px,56svh,500px)}
   .identity-stage .orbital-two{width:var(--orbit-size);height:var(--orbit-size)}

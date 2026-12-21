@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import Icon from "../Icon.vue";
+import { useSectionDiscovery } from "../composables/useSectionDiscovery";
 import type { Localized } from "../config";
 import type { Words } from "../i18n";
 
@@ -69,12 +70,17 @@ const tracks: CommerceTrack[] = [
   },
 ];
 
-const motionQuery =
-  typeof window !== "undefined"
-    ? window.matchMedia("(prefers-reduced-motion: reduce)")
-    : undefined;
+const root = ref<HTMLElement>();
+const { desktopGate, revealed, motionQuery } = useSectionDiscovery({
+  root,
+  itemSelector: ".commerce-showcase, .commerce-track",
+});
 
 const activeTrackId = ref<CommerceTrack["id"] | null>(null);
+
+watch(revealed, (isRevealed) => {
+  if (!isRevealed) activeTrackId.value = null;
+});
 
 const activeTrack = computed(
   () => tracks.find((track) => track.id === activeTrackId.value) ?? null,
@@ -85,15 +91,19 @@ const emblemIndex = computed(() => activeTrack.value?.index ?? "00");
 const emblemKey = computed(() => activeTrack.value?.id ?? "brand");
 
 function spotlight(event: PointerEvent) {
-  if (motionQuery?.matches) return;
+  if (motionQuery.matches) return;
   const el = event.currentTarget as HTMLElement;
   const rect = el.getBoundingClientRect();
   el.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
   el.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
 }
 
-function setActive(id: CommerceTrack["id"] | null) {
+function setActive(id: CommerceTrack["id"]) {
   activeTrackId.value = id;
+}
+
+function clearActive(id: CommerceTrack["id"]) {
+  if (activeTrackId.value === id) activeTrackId.value = null;
 }
 
 function bindBar(el: unknown) {
@@ -133,10 +143,16 @@ function bindHeader(el: unknown) {
       <p class="section-hint">{{ t.commerceHint }}</p>
     </div>
 
-    <div class="commerce-bento">
+    <div
+      ref="root"
+      class="commerce-bento"
+      :class="{ 'is-desktop-gated': desktopGate, 'is-revealed': revealed }"
+      :inert="desktopGate && !revealed"
+    >
       <article
         class="commerce-showcase"
         :class="{ 'is-track-linked': Boolean(activeTrack) }"
+        :style="{ '--stagger': '0ms' }"
         @pointermove="spotlight"
         @pointerdown="spotlight"
       >
@@ -197,18 +213,19 @@ function bindHeader(el: unknown) {
 
       <div class="commerce-tracks" role="list">
         <a
-          v-for="track in tracks"
+          v-for="(track, index) in tracks"
           :key="track.id"
           role="listitem"
           class="commerce-track"
           :class="{ 'is-active': activeTrackId === track.id }"
+          :style="{ '--stagger': `${(index + 1) * 45}ms` }"
           :href="track.url"
           target="_blank"
           rel="noopener noreferrer"
           @pointerenter="setActive(track.id)"
-          @pointerleave="setActive(null)"
+          @pointerleave="clearActive(track.id)"
           @focus="setActive(track.id)"
-          @blur="setActive(null)"
+          @blur="clearActive(track.id)"
           @pointermove="spotlight"
           @pointerdown="spotlight"
         >
